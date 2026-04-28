@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <title>Generator Semnătură Email</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <script src="generator.js" defer></script>
+</head>
+<body>
+<div id="maincontainer">
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-mark">
+                <img src="resources/logos-stim-fiirbots.png" alt="STIM ONG &amp; FiiRBots" width="120"  />
+            </div>
+            <div>
+                <h1>Generator Semnătură Email</h1>
+                <p>Creează semnătura ta personalizată. Nicio informație nu este transmisă extern.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="left">
+            <form id="form" autocomplete="off">
+                <div class="section-label">Informații personale</div>
+                <div class="field-group">
+                    <div class="field">
+                        <label>Nume <span class="label-hint">(alb)</span></label>
+                        <input type="text" name="nume" value="Hanga" placeholder="ex: Ionescu" />
+                    </div>
+                    <div class="field">
+                        <label>Prenume <span class="label-hint cyan-label">(cyan bold)</span></label>
+                        <input type="text" name="prenume" value="Mihail" placeholder="ex: Maria" />
+                    </div>
+                </div>
+
+                <div class="field">
+                    <p><span class="label-hint">Funcția și organizația sunt momentan fixe pentru a păstra un design curat, dar vom vedea pe viitor ce și cum implementăm.</span></p>
+                    <label>Funcție / Rol</label>
+                    <input type="text" disabled name="position" value="Membru" placeholder="ex: Director Executiv" />
+                </div>
+
+                <div class="field">
+                    <label>Organizație</label>
+                    <select name="entityname" disabled>
+                        <option value="STIM ONG" selected>STIM — Suntem Viitorul (stim-ong.ro)</option>
+                        <option value="FiiRBots">FiiRBots (fiirbots.ro)</option>
+                    </select>
+                </div>
+
+                <div class="section-label">Contact</div>
+                <div class="field">
+                    <label>Telefon</label>
+                    <input type="text" name="phone" value="0720 237 932" placeholder="ex: 0777 777 777" />
+                </div>
+
+                <div class="field">
+                    <label>Email general (organizație)</label>
+                    <input type="text" name="emailgeneral" value="contact@stim-ong.ro" placeholder="ex: contact@stim-ong.ro" />
+                </div>
+
+                <div class="field">
+                    <label>Email personal</label>
+                    <div class="email-compose">
+                        <input type="text" name="emailuser" id="emailuser" value="mihail.hanga" placeholder="prenume.nume" />
+                        <span class="at-sign">@</span>
+                        <select name="emaildomain">
+                            <option value="stim-ong.ro" selected>stim-ong.ro</option>
+                            <option value="fiirbots.ro">fiirbots.ro</option>
+                        </select>
+                    </div>
+                    <small class="hint">Sau introdu adresa completă (va suprascrie câmpurile de mai sus):</small>
+                    <input type="text" name="emailfull" placeholder="ex: mihail.hanga@stim-ong.ro" />
+                </div>
+
+                <div class="section-label">Website</div>
+                <div class="field">
+                    <label>Link website</label>
+                    <input type="text" name="weblink" value="https://fiirbots.ro" />
+                </div>
+                <div class="field">
+                    <label>Text afisat</label>
+                    <input type="text" name="webtext" value="www.fiirbots.ro" />
+                </div>
+
+                <div class="section-label">Opțiuni afișare</div>
+                <div class="field toggle-row">
+                    <label class="toggle-label">
+                        <input type="checkbox" name="showqr" checked />
+                        <span class="toggle"></span>
+                        Afișează QR code + „Find out more"
+                    </label>
+                    <small class="hint" style="margin-left:46px;">Folosește <code>resources/qr-code.png</code></small>
+                </div>
+
+                <div class="field toggle-row">
+                    <label class="toggle-label">
+                        <input type="checkbox" name="showprofile" checked disabled/>
+                        <span class="toggle"></span>
+                        Afișează imaginea de grup (circulară) (opțiune momentan fixă)
+                    </label>
+                    <small class="hint" style="margin-left:46px;">Folosește <code>resources/profile.png</code></small>
+                </div>
+            </form>
+
+            <div class="action-row">
+                <button id="updatebutton" type="button">↺ Actualizează</button>
+                <button id="resetbutton" type="button" class="secondary">Resetează</button>
+            </div>
+        </section>
+
+        <section class="right">
+            <div class="section-label">Previzualizare</div>
+            <div id="iframeresultwrapper">
+                <iframe id="iframeresult" src="about:blank" scrolling="no"></iframe>
+            </div>
+
+            <div class="section-label" style="margin-top:28px;">Cod HTML</div>
+            <textarea id="htmlresult" readonly spellcheck="false"></textarea>
+
+            <div class="section-label" style="margin-top:24px;">Exportă</div>
+            <div class="export-row">
+                <button id="gmailbutton" type="button">📋 Copiază pentru Gmail</button>
+                <button id="htmlbutton" type="button">＜/＞ Copiază HTML</button>
+                <button id="generatorbutton" type="button" class="secondary">🔗 Link generator</button>
+            </div>
+        </section>
+    </main>
+
+    <section class="instructions">
+        <h3>Cum adaugi semnătura în Gmail</h3>
+        <ol>
+            <li>Apasă <strong>„Copiază pentru Gmail"</strong> de mai sus.</li>
+            <li>Deschide <a href="https://gmail.com" target="_blank">Gmail</a> → <strong>⚙ Setări → Vezi toate setările</strong>.</li>
+            <li>Fila <strong>General</strong> → <strong>Semnătură</strong> → <strong>Creează nouă</strong>.</li>
+            <li>Click în câmpul de text și apasă <strong>CTRL+V</strong> pentru a lipi.</li>
+            <li>Setează semnătura ca implicită și apasă <strong>Salvează modificările</strong>.</li>
+        </ol>
+    </section>
+
+    <footer class="footer">
+        <p>STIM ONG &amp; FiiRBots — Generator Semnătură v2.3</p>
+    </footer>
+
+</div>
+
+<textarea id="htmloriginal" style="display:none;" readonly><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<title>Email Signature %%nume%% %%prenume%%</title>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<style type="text/css">
+body,table,td,p,a{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;margin:0;padding:0;}
+table,td{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;}
+img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}
+a{color:inherit;text-decoration:none;}
+</style>
+</head>
+<body style="margin:0;padding:0;">
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+<tr><td>
+
+<table cellpadding="0" cellspacing="0" border="0" width="840"
+  style="width:840px; font-family:Arial,Helvetica,sans-serif; font-size:11pt; color:#ffffff;
+  background-image:url(%%path%%background.png);
+  background-size:cover; background-position:right center; background-repeat:no-repeat; background-color:#faf7f0;">
+
+  <tr>
+    <td style="padding: 20px;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr>
+
+                <td width="660" style="width:660px; vertical-align:middle;
+                  background-color:#12243d;
+                  border-radius:0 120px 120px 60px;
+                  -webkit-border-radius:0 120px 120px 60px;">
+
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td style="padding:28px 10px 28px 40px; vertical-align:middle; width:200px;" width="200">
+                        <table cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td style="font-family:Arial,Helvetica,sans-serif;
+                              font-size:24pt; font-weight:400; color:#ffffff;
+                              line-height:1.1; white-space:nowrap;">
+                              <font color="#ffffff">%%nume%%</font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="font-family:Arial,Helvetica,sans-serif;
+                              font-size:24pt; font-weight:700; color:#42d4f4;
+                              line-height:1.1; white-space:nowrap; padding-top:4px;">
+                              <font color="#42d4f4"><b>%%prenume%%</b></font>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+
+                      <td width="15" style="width:15px; text-align:center; vertical-align:middle;">
+                        <div style="width:3px; background-color:rgba(255,255,255,0.25); height:110px;">&#8203;</div>
+                      </td>
+
+                      <td style="padding:22px 5px 22px 15px; vertical-align:middle; width:240px;" width="240">
+                        <table cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td width="30" style="width:30px; padding-bottom:11px; vertical-align:middle;">
+                              <table cellpadding="0" cellspacing="0" border="0">
+                              <tr><td width="26" height="26"
+                                style="width:26px;height:26px;border-radius:50%;
+                                background-color:#1e3a5f;text-align:center;vertical-align:middle;" bgcolor="#1e3a5f">
+                                <img alt="" src="%%path%%phone.png" width="14" height="14"
+                                  style="display:block;margin:6px auto;width:14px;height:14px;" border="0">
+                              </td></tr>
+                              </table>
+                            </td>
+                            <td style="padding-left:9px;padding-bottom:11px;vertical-align:middle;">
+                              <a href="tel:%%phoneraw%%" style="font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#e8eef8;text-decoration:none;">
+                                <font color="#e8eef8"><b>%%phone%%</b></font>
+                              </a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td width="30" style="width:30px; padding-bottom:11px; vertical-align:top;">
+                              <table cellpadding="0" cellspacing="0" border="0">
+                              <tr><td width="26" height="26"
+                                style="width:26px;height:26px;border-radius:50%;
+                                background-color:#1e3a5f;text-align:center;vertical-align:middle;" bgcolor="#1e3a5f">
+                                <img alt="" src="%%path%%email.png" width="14" height="14"
+                                  style="display:block;margin:6px auto;width:14px;height:14px;" border="0">
+                              </td></tr>
+                              </table>
+                            </td>
+                            <td style="padding-left:9px;padding-bottom:11px;vertical-align:top;">
+                              <a href="mailto:%%emailgeneral%%" style="font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#e8eef8;text-decoration:none;display:block;line-height:1.7;">
+                                <font color="#e8eef8">%%emailgeneral%%</font>
+                              </a>
+                              <a href="mailto:%%email%%" style="font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#e8eef8;text-decoration:none;display:block;line-height:1.7;">
+                                <font color="#e8eef8">%%email%%</font>
+                              </a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td width="30" style="width:30px; vertical-align:middle;">
+                              <table cellpadding="0" cellspacing="0" border="0">
+                              <tr><td width="26" height="26"
+                                style="width:26px;height:26px;border-radius:50%;
+                                background-color:#1e3a5f;text-align:center;vertical-align:middle;" bgcolor="#1e3a5f">
+                                <img alt="" src="%%path%%web.png" width="14" height="14"
+                                  style="display:block;margin:6px auto;width:14px;height:14px;" border="0">
+                              </td></tr>
+                              </table>
+                            </td>
+                            <td style="padding-left:9px;vertical-align:middle;">
+                              <a href="%%weblink%%" target="_blank" rel="noopener" style="font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#e8eef8;text-decoration:none;">
+                                <font color="#e8eef8">%%webtext%%</font>
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+
+                      <td style="padding:15px 30px 15px 0; vertical-align:middle; text-align:right;" width="170">
+                        %%profilerow%%
+                      </td>
+
+                    </tr>
+                  </table>
+                </td>
+                
+                <td style="vertical-align:middle; text-align:center; padding-left: 15px; padding-right: 15px;">
+                  %%qrrow%%
+                </td>
+
+            </tr>
+        </table>
+    </td>
+  </tr>
+</table>
+</td></tr>
+</table>
+
+</body>
+</html>
+</textarea>
+
+</body>
+</html>
